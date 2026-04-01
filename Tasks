@@ -1,0 +1,57 @@
+Task1:
+n = int(input())
+
+for i in range(1, n + 1):
+    if (i % 3 == 0 or i % 5 == 0) and not (i % 3 == 0 and i % 5 == 0):
+        print(i, end=" ")
+
+Task2:
+n = int(input())
+
+num_str = str(n)
+power = len(num_str)
+
+total = 0
+for digit in num_str:
+    total += int(digit) ** power
+
+print(total == n)
+
+Task3:
+s = input()
+
+result = ""
+count = 1
+
+for i in range(1, len(s)):
+    if s[i] == s[i - 1]:
+        count += 1
+    else:
+        result += s[i - 1] + str(count)
+        count = 1
+
+# add last group
+result += s[-1] + str(count)
+
+Task4:
+s = input()
+
+# clean string
+cleaned = s.replace(" ", "").lower()
+
+# check palindrome
+print(cleaned == cleaned[::-1])
+
+
+Task5:
+s = input()
+k = int(input())
+
+if len(s) > 0:
+    k = k % len(s)
+    result = s[-k:] + s[:-k]
+    print(result)
+else:
+    print(s)
+
+print(result)
